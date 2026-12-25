@@ -618,7 +618,7 @@ a.node { display: block; }
       <a class="nav-link" href="BASE.html"><span class="nav-icon">▦</span>Visão geral</a>
       <a class="nav-link" href="ka114.html"><span class="nav-icon">▤</span>Dados classificados</a>
       <a class="nav-link active" href="individuos.html" aria-current="page"><span class="nav-icon">◉</span>Experimentos</a>
-      <a class="nav-link" href="seção.html"><span class="nav-icon">▷</span>Registros audiovisuais</a>
+      <a class="nav-link" href="secao.html"><span class="nav-icon">▷</span>Registros audiovisuais</a>
       <a class="nav-link" href="tempo.html"><span class="nav-icon">◷</span>Últimas aparições</a>
       <a class="nav-link" href="zero.html"><span class="nav-icon">▧</span>Arquivo: Team Zero</a>
       <a class="nav-link" href="daniirecuperado.html"><span class="nav-icon">▣</span>Comunicação recuperada</a>
@@ -1544,6 +1544,7 @@ function bodyHTML(p) {
            '<div class="rel-body">' + tableHTML(r.fields) +
            (r.text && r.text.length ? '<div class="text-block" style="margin-top:16px">' + r.text.map(function (t) { return '<p>' + rich(t) + '</p>'; }).join("") + '</div>' : "") +
            (r.note ? '<div class="note" style="margin-top:16px">' + rich(r.note) + '</div>' : "") +
+           (r.id === "ind-003-a" ? '<a class="btn" href="marcos.html" style="display:inline-block;margin-top:16px;text-decoration:none">Abrir ficha militar →</a>' : '') +
            '</div></details>';
     }
   });
