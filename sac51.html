@@ -383,6 +383,7 @@
   <audio id="audioGerencia" src="gerencia.mp3"></audio>
   <audio id="audioInfoPriv" src="informacoes.mp3"></audio>
   <audio id="audioAlfa" src="alfa.mp3"></audio>
+  <audio id="audioJessica" src="jessica.mp3" preload="auto"></audio>
 
   <script>
     let numero = "";
@@ -404,7 +405,8 @@
       estrela: document.getElementById("audioEstrela"),
       gerencia: document.getElementById("audioGerencia"),
       info: document.getElementById("audioInfoPriv"),
-      alfa: document.getElementById("audioAlfa")
+      alfa: document.getElementById("audioAlfa"),
+      jessica: document.getElementById("audioJessica")
     };
 
     function limpar() {
@@ -458,6 +460,7 @@
     }
 
     function stopAll() {
+      audios.chamando.onended = null;
       for (let key in audios) {
         audios[key].pause();
         audios[key].currentTime = 0;
@@ -466,6 +469,18 @@
     }
 
     function ligar() {
+      if (numero === "900005151") {
+        stopAll();
+        msg.textContent = "Chamando...";
+        audios.chamando.onended = function() {
+          msg.textContent = "Sinal instável...";
+          playAudio("jessica");
+        };
+        audios.chamando.play();
+        numero = "";
+        display.textContent = "_";
+        return;
+      }
       chamadas++;
       msg.textContent = "Chamando...";
       if (chamadas < 3) {
